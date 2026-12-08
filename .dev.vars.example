@@ -1,0 +1,4 @@
+# The Worker's secrets (wrangler secret put <name>; the Deploy to Cloudflare button asks for them). One of each pair:
+# an HMAC secret of 32 bytes or more (HS256 tokens), or an Ed25519 public key in hex (EdDSA tokens).
+RELAY_SECRET=
+CORS_SECRET=

@@ -1,14 +1,32 @@
 {
-  "name": "webpod-edge-cloudflare",
+  "name": "webpod-edge",
+  "version": "0.0.0",
   "private": true,
+  "description": "webpod's edge network services on Cloudflare: the L4 relay (Durable Objects) and the CORS proxy of webpod pods",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webpodjs/webpod-edge.git"
+  },
+  "license": "Apache-2.0",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
+    "check": "wrangler deploy --dry-run && wrangler deploy --dry-run --env production",
     "test": "node --test test/*.test.mjs"
   },
   "devDependencies": {
     "miniflare": "^4.20260730.0",
-    "wrangler": "^4.0.0"
+    "wrangler": "^4.172.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "RELAY_SECRET": {
+        "description": "The relay's token secret: 32 bytes or more (HS256 JWTs your backend issues with aud webpod-relay). Or set RELAY_ED25519_PUBLIC_KEY (hex) for EdDSA tokens instead."
+      },
+      "CORS_SECRET": {
+        "description": "The CORS proxy's token secret: 32 bytes or more (HS256 JWTs with aud webpod-cors-proxy). Or set CORS_ED25519_PUBLIC_KEY (hex) instead."
+      }
+    }
   }
 }

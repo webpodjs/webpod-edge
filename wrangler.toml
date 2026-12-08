@@ -1,3 +1,7 @@
+# webpod-edge: the L4 relay (/v1/connect, a Durable Object per session) and the CORS proxy (/v1/fetch) of webpod pods
+# (README.md). The top level deploys to any account (workers.dev, the Deploy to Cloudflare button); env.production is
+# the project's own deployment (CLOUDFLARE_ENV=production, or npm run deploy -- --env production). An environment
+# does not inherit the Durable Object binding nor the vars: keep the two in step.
 name = "webpod-edge"
 main = "src/index.js"
 compatibility_date = "2026-08-01"
@@ -18,5 +22,19 @@ DENIED_PORTS = "25"
 # Durable Object location hint for relay sessions without ?region= (README "Placement"): none,
 # auto or a hint such as apac.
 # RELAY_REGION = "none"
-# Secrets (wrangler secret put ...): RELAY_SECRET or RELAY_ED25519_PUBLIC_KEY,
+# Secrets (wrangler secret put ...; .dev.vars.example): RELAY_SECRET or RELAY_ED25519_PUBLIC_KEY,
 # CORS_SECRET or CORS_ED25519_PUBLIC_KEY. Development only: ALLOW_OPEN=1, ALLOW_PRIVATE=1.
+
+[env.production]
+name = "webpod-edge"
+workers_dev = false
+routes = [{ pattern = "edge.webpod.top", custom_domain = true }]
+
+[[env.production.durable_objects.bindings]]
+name = "RELAY"
+class_name = "RelaySession"
+
+[env.production.vars]
+ALLOWED_ORIGINS = "*"
+MAX_TOKEN_LIFETIME = "3600"
+DENIED_PORTS = "25"

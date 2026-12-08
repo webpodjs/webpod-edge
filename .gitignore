@@ -1,3 +1,4 @@
-node_modules
+node_modules/
 .wrangler/
-package-lock.json
+.dev.vars
+.DS_Store
